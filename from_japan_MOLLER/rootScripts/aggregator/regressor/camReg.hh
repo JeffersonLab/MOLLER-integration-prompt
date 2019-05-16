@@ -285,15 +285,15 @@ void regress_h(TString tree = "mul", Int_t runNumber = 0, Int_t nRuns = -1, TStr
         }
         si = sqrt(si2);
         //chi2i += (oldRespondingValues[fitN]-fi)*(oldRespondingValues[fitN]-fi)/(si2);
-        if (si2 == 0){
-          chi2i += (*oldRespondingValuesReader[fitN]-fi)*(*oldRespondingValuesReader[fitN]-fi);
-        }
-        else if (si2 > 0.0){
-          chi2i += (*oldRespondingValuesReader[fitN]-fi)*(*oldRespondingValuesReader[fitN]-fi)/(si2);
-        }
-        else {
-          continue;
-        }
+      }
+      if (si2 == 0){
+        chi2i += (*oldRespondingValuesReader[fitN]-fi)*(*oldRespondingValuesReader[fitN]-fi);
+      }
+      else if (si2 > 0.0){
+        chi2i += (*oldRespondingValuesReader[fitN]-fi)*(*oldRespondingValuesReader[fitN]-fi)/(si2);
+      }
+      else {
+        continue;
       }
       newTree->GetBranch(newRegressedBranchList[fitN])->Fill();
       newTree->GetBranch(okFlagReg)->Fill();
