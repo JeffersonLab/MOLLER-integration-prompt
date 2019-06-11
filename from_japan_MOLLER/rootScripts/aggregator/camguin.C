@@ -6,15 +6,15 @@
 #include "regressor/camReg.hh"
 using namespace std;
 void camguin(TString ana = "help", TString tree = "mul", TString branch = "asym_vqwk_04_0ch0", TString leaf = "hw_sum", TString cut = "defaultCuts", Int_t overWriteCut = 0, TString histMode = "defaultHist", Int_t stabilityRing = 0, Int_t runNumber = 0, Int_t splitNumber = -1, Int_t nRuns = -1){
+  getDebug_h();
+  getAlarmStatus_h();
+  getAggregatorStatus_h();
   if (debug>0) Printf("Analysis: %s",(const char*) ana);
   if( 
        ana == "Integral" 
     || ana == "integral" 
     || ana == "Sum" 
-    || ana == "sum" 
-    || ana == "INT" 
-    || ana == "Int" 
-    || ana == "int"){
+    || ana == "sum"){
     //writeInt_loop_h( tree, branch, leaf, cut, runNumber, splitNumber, nRuns );
     writeInt_leafHist_h( tree, branch, leaf, cut, overWriteCut, histMode, runNumber, splitNumber, nRuns );
     if (debug>1) Printf("Done with integral ana");
@@ -145,4 +145,5 @@ void camguin(TString ana = "help", TString tree = "mul", TString branch = "asym_
     Printf("Standard form: ./camguin.C(string \"type of analysis\" (rms), string \"tree\" (mul), string \"branch\" (asym_vqwk_04_0ch0), string \"leaf\" (hw_sum), string \"cuts\" (defaultCuts), int overWriteCut (0, boolean to overwrite default cuts), string \"histMode\" (defaultHist, doesn't rebin), int runNumber ($RUNNUM), int nRuns ($NRUNS), double data (0.0))");
   }
   if (debug>2) Printf("Done with camguin.C");
+  gApplication->Terminate();
 }
