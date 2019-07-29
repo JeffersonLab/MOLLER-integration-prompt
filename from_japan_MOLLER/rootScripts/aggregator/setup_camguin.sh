@@ -9,3 +9,6 @@ export CAM_AGGREGATE=1
 export CAM_POSTPAN=1
 export CAM_OUTPUTDIR=/chafs2/work1/apar/aggRootfiles/
 export POSTPAN_ROOTFILES=/chafs2/work1/apar/postpan-outputs/
+export DITHERING_ROOTFILES=/chafs2/work1/apar/DitherCorrection/
+export DITHERING_ROOTFILES_SLOPES=/chafs2/work1/apar/BMODextractor/
+export LRB_ROOTFILES=/chafs2/work1/apar/LRBoutput/
