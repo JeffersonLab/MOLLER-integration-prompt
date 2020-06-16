@@ -34,7 +34,7 @@ output = "NULL"
 output = subprocess.Popen(cmds, stdout=subprocess.PIPE).stdout.read().strip().decode('ascii') # Needs to be decoded... be careful
 print(output)
 for each in output.split('\n'):
-  print(each)
+  #print(each)
   if each.split('=')[0] == "NMiniruns" and len(each.split('='))>1:
     nMiniRuns = int(each.split('=')[1])
     print("Found "+str(nMiniRuns)+" miniruns")
@@ -43,9 +43,12 @@ if int(fullruns) == 0:
   start = 0
   for mini in range(start,nMiniRuns):
     print("Looking at mini run # = "+str(mini))
-    os.system("./wrapper.sh -f "+str(devicelist)+" -r "+str(run)+" -m "+str(mini)+" -s 000 -n "+str(slug)+" -b "+str(basename)+" ") # FIXME backgrounding here so that it will do all miniruns at once
+    os.system("./wrapper.sh -f "+str(devicelist)+" -r "+str(run)+" -m "+str(mini)+" -s 000 -n "+str(slug)+" -b "+str(basename)+" ")
+    #os.system("root -l -b -q ../camDataFrame.C'(\""+str(run)+"\",\""+str(slug)+"\",\""+str(mini)+"\",\"000\",\""+str(devicelist)+"\",\""+str(basename)+"\")'")
+    #echo -e "Done run: $RUNNUM, minirun: $MINIRUNNUM, slug: $NRUNS"
   print("\n\n\n\nCompletely Done with miniruns for run {}\n\n".format(run))
 else: # Do full run only (obviously this can be editted to do both in one go... but people want them separate - once we get the agg-rootfile names done correctly we can handle this internally to camguin)
     print("Looking at Full run")
     os.system("./wrapper.sh -f "+str(devicelist)+" -r "+str(run)+" -m "+str(-1)+" -s 000 -n "+str(slug)+" -b "+str(basename)+" ")
-    print("\n\n\n\nCompletely Done with run {}\n\n".format(run))
+    #os.system("root -l -b -q ../camDataFrame.C'(\""+str(run)+"\",\""+str(slug)+"\",\"-1\",\"000\",\""+str(devicelist)+"\",\""+str(basename)+"\")'")
+    print("\n\n\n\nDone with run {}\n\n".format(run))
