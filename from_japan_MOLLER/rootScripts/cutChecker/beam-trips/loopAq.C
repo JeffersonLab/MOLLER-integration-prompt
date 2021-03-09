@@ -1,8 +1,12 @@
 void loopAq() {
-  //TFile *_file0 = TFile::Open("respin1_rootfiles/trip_8321.root");
-  //TFile *_file1 = TFile::Open("prompt_rootfiles/trip_8321.root");
+  //TFile *_file0 = TFile::Open("respin1_rootfiles/trip_6344.root");
+  //TFile *_file1 = TFile::Open("prompt_rootfiles/trip_6344.root");
   TFile *_file0 = TFile::Open("respin1_rootfiles/test.root");
   TFile *_file1 = TFile::Open("prompt_rootfiles/test.root");
+  TString outplotname = "plots/Aq_direct_compare_respin1_prompt.pdf";
+  //TFile *_file0 = TFile::Open("respin1_rootfiles/test_AT.root");
+  //TFile *_file1 = TFile::Open("prompt_rootfiles/test_AT.root");
+  //TString outplotname = "plots/AT_respin1_prompt.pdf";
   TTree *mul_trip_respin1;
   TTree *mul_trip_prompt;
   _file0->GetObject("mul_trip", mul_trip_respin1);
@@ -395,7 +399,7 @@ void loopAq() {
     }
   }
   tprof_r1->Draw();
-  c1->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf(");
+  c1->SaveAs(Form("%s(",outplotname.Data()));
   //delete ps;
   //delete ms;
   //delete as;
@@ -424,7 +428,7 @@ void loopAq() {
   c2->cd(6);
   gPad->SetLogy();
   h_DD_prEF->Draw();
-  c2->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf");
+  c2->SaveAs(Form("%s",outplotname.Data()));
 
   TCanvas* c3 = new TCanvas();
   c3->Divide(2,2);
@@ -440,7 +444,7 @@ void loopAq() {
   c3->cd(4);
   gPad->SetLogy();
   hpr_Aq_prEF_w1_in->Draw();
-  c3->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf");
+  c3->SaveAs(Form("%s",outplotname.Data()));
 
   TCanvas* c4 = new TCanvas();
   c4->Divide(2,2);
@@ -456,7 +460,7 @@ void loopAq() {
   c4->cd(4);
   gPad->SetLogy();
   hpr_Aq_prEF_w1_out->Draw();
-  c4->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf");
+  c4->SaveAs(Form("%s",outplotname.Data()));
 
   TCanvas* c5 = new TCanvas();
   c5->Divide(2,2);
@@ -472,7 +476,7 @@ void loopAq() {
   c5->cd(4);
   gPad->SetLogy();
   hpr_Aq_prEF_w2_in->Draw();
-  c5->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf");
+  c5->SaveAs(Form("%s",outplotname.Data()));
 
   TCanvas* c6 = new TCanvas();
   c6->Divide(2,2);
@@ -488,6 +492,6 @@ void loopAq() {
   c6->cd(4);
   gPad->SetLogy();
   hpr_Aq_prEF_w2_out->Draw();
-  c6->SaveAs("plots/Aq_direct_compare_respin1_prompt.pdf)");
+  c6->SaveAs(Form("%s)",outplotname.Data()));
 
 }
